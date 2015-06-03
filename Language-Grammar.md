@@ -1,6 +1,5 @@
-Lexical grammar
+==Lexical grammar==
 <pre>
-
 Literal ::
 	NumericLiteral
 	BooleanLiteral
@@ -8,11 +7,10 @@ Literal ::
 	NullLiteral?
 </pre>
 
-Syntactic grammar
+==Syntactic grammar==
 <pre>
 SourceFile:
 	ClassDeclarationList
-
 
 ClassDeclarationList:
 	ClassDeclaration
@@ -31,13 +29,13 @@ ClassElement:
 	ConstructorDeclaration
 
 ConstructorDeclaration:
-	<b>constructor</b>(ParameterList) <b>{</b> StatementList <b>}</b>
+	<b>constructor(</b>ParameterList<b>) {</b> StatementList <b>}</b>
 
 PropertyDeclaration:
 	Identifier<b>:</b> TypeAnnotation;
 
 MethodDeclaration:
-	Identifier(ParameterList)<b>:</b> TypeAnnotation <b>{</b> StatementList <b>}</b>
+	Identifier<b>(</b>ParameterList<b>):</b> TypeAnnotation <b>{</b> StatementList <b>}</b>
 
 TypeAnnotation:
 	Identifier
@@ -81,9 +79,24 @@ Expression:
 	BinaryExpression
 	NewExpression
 
+PrimaryExpression:
+	this
+	Literal
+	ParenthesizedExpression	
+
+ParenthesizedExpression:
+	<b>(</b> Expression <b>)</b>
+
 UnaryExpression:
 	PostfixExpression
 	<b>-</b> UnaryExpression
+
+CallExpression:
+	Identifier<b>(</b>ArgumentList<sub>opt</sub><b>)</b>
+
+LeftHandSideExpression:
+	NewExpression
+	CallExpression
 
 PostfixExpression:
 	LeftHandSideExpression <b>++</b>
