@@ -1,12 +1,13 @@
 SourceFile:
-	ClassDeclarationList
+ > ClassDeclarationList
+
 
 ClassDeclarationList:
 	ClassDeclaration
 	ClassDeclarationList   ClassDeclaration
 
 ClassDeclaration:
-	*class* Identifier *{* ClassElementList *}*
+	**class** Identifier **{** ClassElementList **}**
 
 ClassElementList:
 	ClassElement
