@@ -100,10 +100,10 @@ LeftHandSideExpression:
 
 PostfixExpression:
 	LeftHandSideExpression <b>++</b>
-        LeftHandSideExpression <b>--</b>
+	LeftHandSideExpression <b>--</b>
 
 NewExpression:
-	new Identifier(ArgumentList)
+	<b>new</b> Identifier(ArgumentList)
 
 BinaryExpression:
 	Expression Operator Expression
