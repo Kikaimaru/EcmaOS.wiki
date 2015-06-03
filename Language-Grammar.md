@@ -1,5 +1,7 @@
 <pre>
 
+Literal ::
+	NumericLiteral
 
 SourceFile:
 	ClassDeclarationList
@@ -40,6 +42,7 @@ StatementList:
 Statement:
 	ExpressionStatement;
 	LocalVariableDeclaration;
+	IfStatement
 
 LocalVariableDeclaration:
 	<b>let</b> Identifier TypeAnnotation<sub>opt</sub> <b>=</b> Expression;
@@ -53,12 +56,9 @@ ExpressionStatement:
 	
 Expression:
 	BinaryExpression
-	ArrowFunctionExpression
 
 BinaryExpression:
 	Expression Operator Expression
 
-ArrowFunctionExpression:
-	Identifier(ParameterList) <b>=></b> Statement
 
 </pre>
