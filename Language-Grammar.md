@@ -63,7 +63,7 @@ ReturnStatement:
 
 IfStatement:
 	<b>if (</b>Expression<b>)</b> Statement
-	<b>if (</b>Expression<b>)</b> Statement <b>else</b>Statement
+	<b>if (</b>Expression<b>)</b> Statement <b>else</b> Statement
 
 LocalVariableDeclaration:
 	<b>let</b> Identifier TypeAnnotation<sub>opt</sub> <b>=</b> Expression
