@@ -1,4 +1,4 @@
-==Lexical grammar==
+## Lexical Grammar
 <pre>
 Literal ::
 	NumericLiteral
@@ -7,7 +7,7 @@ Literal ::
 	NullLiteral?
 </pre>
 
-==Syntactic grammar==
+## Syntactic Grammar
 <pre>
 SourceFile:
 	ClassDeclarationList
@@ -62,8 +62,8 @@ ReturnStatement:
 	return Expression;
 
 IfStatement:
-	<b>if (<b/>Expression<b>)</b> Statement
-	<b>if (<b/>Expression<b>)</b> Statement <b>else</b>Statement
+	<b>if (</b>Expression<b>)</b> Statement
+	<b>if (</b>Expression<b>)</b> Statement <b>else</b>Statement
 
 LocalVariableDeclaration:
 	<b>let</b> Identifier TypeAnnotation<sub>opt</sub> <b>=</b> Expression
