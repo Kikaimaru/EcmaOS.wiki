@@ -1,5 +1,8 @@
+<pre>
+
+
 SourceFile:
- > ClassDeclarationList
+	ClassDeclarationList
 
 
 ClassDeclarationList:
@@ -7,7 +10,7 @@ ClassDeclarationList:
 	ClassDeclarationList   ClassDeclaration
 
 ClassDeclaration:
-	**class** Identifier **{** ClassElementList **}**
+	<b>class</b> Identifier <b>{</b> ClassElementList <b>}</b>
 
 ClassElementList:
 	ClassElement
@@ -19,13 +22,13 @@ ClassElement:
 	ConstructorDeclaration
 
 ConstructorDeclaration:
-	*constructor*(ParameterList) *{* StatementList *}*
+	<b>constructor</b>(ParameterList) <b>{</b> StatementList <b>}</b>
 
 PropertyDeclaration:
-	Identifier*:* TypeAnnotation;
+	Identifier<b>:</b> TypeAnnotation;
 
 MethodDeclaration:
-	Identifier(ParameterList)*:* TypeAnnotation *{* StatementList *}*
+	Identifier(ParameterList)<b>:</b> TypeAnnotation <b>{</b> StatementList <b>}</b>
 
 TypeAnnotation:
 	Identifier
@@ -39,7 +42,11 @@ Statement:
 	LocalVariableDeclaration;
 
 LocalVariableDeclaration:
-	*let* Identifier: TypeAnnotation = Expression;
+	<b>let</b> Identifier TypeAnnotation<sub>opt</sub> <b>=</b> Expression;
+	<b>let</b> Identifier TypeAnnotation;
+
+TypeAnnotation:
+	: Type
 
 ExpressionStatement:
 	Expression
@@ -52,4 +59,6 @@ BinaryExpression:
 	Expression Operator Expression
 
 ArrowFunctionExpression:
-	Identifier(ParameterList) *=>* Statement
+	Identifier(ParameterList) <b>=></b> Statement
+
+</pre>
