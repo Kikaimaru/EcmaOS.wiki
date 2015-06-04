@@ -5,6 +5,14 @@ Literal ::
 	BooleanLiteral
 	StringLiteral
 	NullLiteral?
+
+BinaryOperator ::
+	+
+	-
+	/
+	*
+	&&
+	||
 </pre>
 
 ## Syntactic Grammar
@@ -76,8 +84,7 @@ ExpressionStatement:
 	Expression
 	
 Expression:
-	BinaryExpression
-	NewExpression
+	AssignmentExpression
 
 PrimaryExpression:
 	this
@@ -95,19 +102,23 @@ CallExpression:
 	Identifier<b>(</b>ArgumentList<sub>opt</sub><b>)</b>
 
 LeftHandSideExpression:
-	NewExpression
 	CallExpression
+	NewExpression
 
 PostfixExpression:
 	LeftHandSideExpression <b>++</b>
 	LeftHandSideExpression <b>--</b>
 
+MemberExpression:
+	MemberExprssion . IdentifierName
+
 NewExpression:
 	<b>new</b> Identifier(ArgumentList)
 
 BinaryExpression:
-	Expression Operator Expression
+	Expression BinaryOperator Expression
 
 AssignmentExpression:
+	BinaryExpression
 	LeftHandSideExpression <b>=</b> Expression
 </pre>
