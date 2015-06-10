@@ -40,13 +40,13 @@ ConstructorDeclaration:
 	<b>constructor(</b>ParameterList<b>) {</b> StatementList <b>}</b>
 
 PropertyDeclaration:
-	Identifier<b>:</b> TypeAnnotation;
+	Identifier TypeAnnotation;
 
 MethodDeclaration:
-	Identifier<b>(</b>ParameterList<b>):</b> TypeAnnotation <b>{</b> StatementList <b>}</b>
+	Identifier<b>(</b>ParameterList<b>)</b> TypeAnnotation <b>{</b> StatementList <b>}</b>
 
 TypeAnnotation:
-	Identifier
+	<b>:</b> Identifier
 	
 StatementList:
 	Statement
