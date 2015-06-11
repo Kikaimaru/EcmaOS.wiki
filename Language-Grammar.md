@@ -1,3 +1,6 @@
+## TODO
+Add function expressions using fat arrow syntax
+
 ## Lexical Grammar
 <pre>
 Literal ::
@@ -13,6 +16,12 @@ BinaryOperator ::
 	*
 	&&
 	||
+
+Modifier :: 
+	declare
+	static
+	public
+	private
 </pre>
 
 ## Syntactic Grammar
@@ -42,8 +51,12 @@ ConstructorDeclaration:
 PropertyDeclaration:
 	Identifier TypeAnnotation;
 
+ModifierList:
+	Modifier
+	ModifierList   Modifier
+
 MethodDeclaration:
-	Identifier<b>(</b>ParameterList<b>)</b> TypeAnnotation <b>{</b> StatementList <b>}</b>
+	ModifierList<sub>opt</sub> Identifier<b>(</b>ParameterList<b>)</b> TypeAnnotation <b>{</b> StatementList <b>}</b>
 
 TypeAnnotation:
 	<b>:</b> Identifier
