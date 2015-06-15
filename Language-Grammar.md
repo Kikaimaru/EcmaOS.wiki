@@ -29,12 +29,22 @@ Modifier ::
 SourceFile:
 	ClassDeclarationList
 
+//TODO: distinc between class types 
+Type:
+	Identifier
+	number
+	string
+	boolean
+
 ClassDeclarationList:
 	ClassDeclaration
 	ClassDeclarationList   ClassDeclaration
 
+ClassHeritage:
+	extends Type
+
 ClassDeclaration:
-	<b>class</b> Identifier <b>{</b> ClassElementList <b>}</b>
+	<b>class</b> Identifier ClassHeritage<sub>[opt]</sub> <b>{</b> ClassElementList <b>}</b>
 
 ClassElementList:
 	ClassElement
@@ -59,7 +69,7 @@ MethodDeclaration:
 	ModifierList<sub>opt</sub> Identifier<b>(</b>ParameterList<b>)</b> TypeAnnotation <b>{</b> StatementList <b>}</b>
 
 TypeAnnotation:
-	<b>:</b> Identifier
+	<b>:</b> Type
 	
 StatementList:
 	Statement
@@ -89,12 +99,6 @@ IfStatement:
 LocalVariableDeclaration:
 	<b>let</b> Identifier TypeAnnotation<sub>opt</sub> <b>=</b> Expression
 	<b>let</b> Identifier TypeAnnotation;
-
-Type:
-	Identifier
-	number
-	string
-	boolean
 
 TypeAnnotation:
 	: Type
