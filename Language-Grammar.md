@@ -90,6 +90,12 @@ LocalVariableDeclaration:
 	<b>let</b> Identifier TypeAnnotation<sub>opt</sub> <b>=</b> Expression
 	<b>let</b> Identifier TypeAnnotation;
 
+Type:
+	Identifier
+	number
+	string
+	boolean
+
 TypeAnnotation:
 	: Type
 
@@ -126,7 +132,7 @@ MemberExpression:
 	MemberExprssion . IdentifierName
 
 NewExpression:
-	<b>new</b> Identifier(ArgumentList)
+	<b>new</b> Type(ArgumentList)
 
 BinaryExpression:
 	Expression BinaryOperator Expression
