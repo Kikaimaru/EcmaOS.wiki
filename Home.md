@@ -1,6 +1,12 @@
 Welcome to the EcmaOS wiki!
 
+Windows compiler will compile runtime (written in iks) into intermediate language.
+Windows jitter will translate intermediate language into assembly code
 
+Iks runtime with jitter will run other programs written in intermediate language 
+
+Intermediate language
+`
 nop
 
 add
@@ -25,5 +31,5 @@ ldloc <uint16 index>
 stloc <uint16 index>
 ldfld <uint32 metadtatoken> 
 stfld <uint32 metadtatoken> 
-
+`
 [[Iks Language Grammar]]
