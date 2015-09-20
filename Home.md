@@ -6,30 +6,30 @@ Windows jitter will translate intermediate language into assembly code
 Iks runtime with jitter will run other programs written in intermediate language 
 
 Intermediate language
-`
-nop
 
-add
-sub
-mul
-div
+    nop
 
-br
-br.true
-call <uint32 metadatatoken>
+    add
+    sub
+    mul
+    div
 
-newobj
+    br
+    br.true
+    call <uint32 metadatatoken>
 
-ldelem <uint32 index>
-stelem <uint32 index>
+    newobj
 
-ldnull
+    ldelem <uint32 index>
+    stelem <uint32 index>
 
-ldarg <uint16 index>
-starg <uint16 index>
-ldloc <uint16 index>
-stloc <uint16 index>
-ldfld <uint32 metadtatoken> 
-stfld <uint32 metadtatoken> 
-`
+    ldnull
+
+    ldarg <uint16 index>
+    starg <uint16 index>
+    ldloc <uint16 index>
+    stloc <uint16 index>
+    ldfld <uint32 metadtatoken> 
+    stfld <uint32 metadtatoken> 
+
 [[Iks Language Grammar]]
