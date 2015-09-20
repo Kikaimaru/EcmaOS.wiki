@@ -1,9 +1,13 @@
 Welcome to the EcmaOS wiki!
 
-Windows compiler will compile runtime (written in iks) into intermediate language.
-Windows jitter will translate intermediate language into assembly code
+C#
+Iks->IL Compiler
+JIT
 
-Iks runtime with jitter will run other programs written in intermediate language 
+Iks
+Runtime
+JIT
+Iks->IL Compiler
 
 Intermediate language
 
