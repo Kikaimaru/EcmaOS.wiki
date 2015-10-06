@@ -1,10 +1,10 @@
 Welcome to the EcmaOS wiki!
 
 ### C#
-Iks->ASM
+  * Iks->ASM
 
 ### Iks
-Runtime
-Iks->ASM
+  * Runtime
+  * Iks->ASM
 
 [[Iks Language Grammar]]
