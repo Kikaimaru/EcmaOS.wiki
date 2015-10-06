@@ -7,7 +7,7 @@ Literal ::
 	NumericLiteral
 	BooleanLiteral
 	StringLiteral
-	NullLiteral?
+	NullLiteral
 
 BinaryOperator ::
 	+
@@ -81,17 +81,17 @@ Statement:
 	LocalVariableDeclaration
 	IfStatement
 	ReturnStatement
-	IterationStatement
 	TryStatement
 	ContinueStatement
 	BreakStatement
-
-IterationStatement:
 	ForStatement
 	WhileStatement
 
 ForStatement:
 	<b>for (</b>LocalVariableDeclaration<b>;</b> Expression<b>; </b>Condition<b>)</b> Statement
+
+WhileStatement
+	<b>while (</b>Condition<b>)</b> Statement
 
 Block:
 	<b>{</b> StatementList<sub>opt</sub> <b>}</b>
