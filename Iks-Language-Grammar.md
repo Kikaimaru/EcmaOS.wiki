@@ -26,15 +26,15 @@ Modifier ::
 
 ## Syntactic Grammar
 <pre>
-SourceFile:
-	ClassDeclarationList
-
 //TODO: distinc between class types 
 Type:
 	Identifier
 	number
 	string
 	boolean
+
+SourceCode:
+	ClassDeclarationList
 
 ClassDeclarationList:
 	ClassDeclaration
@@ -66,7 +66,7 @@ ModifierList:
 	ModifierList   Modifier
 
 MethodDeclaration:
-	ModifierList<sub>opt</sub> Identifier<b>(</b>ParameterList<b>)</b> TypeAnnotation <b>{</b> StatementList <b>}</b>
+	ModifierList<sub>opt</sub> Identifier<b>(</b>ParameterList<b>)</b> TypeAnnotation Block
 
 TypeAnnotation:
 	<b>:</b> Type
@@ -85,6 +85,13 @@ Statement:
 	TryStatement
 	ContinueStatement
 	BreakStatement
+
+IterationStatement:
+	ForStatement
+	WhileStatement
+
+ForStatement:
+	<b>for (</b>LocalVariableDeclaration<b>;</b> Expression<b>; </b>Condition<b>)</b> Statement
 
 Block:
 	<b>{</b> StatementList<sub>opt</sub> <b>}</b>
@@ -108,11 +115,13 @@ ExpressionStatement:
 	
 Expression:
 	AssignmentExpression
+	BinaryExpresssion
 
 PrimaryExpression:
 	this
 	Literal
-	ParenthesizedExpression	
+	ParenthesizedExpression
+	ArrayCreationExpression
 
 ParenthesizedExpression:
 	<b>(</b> Expression <b>)</b>
@@ -127,6 +136,7 @@ CallExpression:
 LeftHandSideExpression:
 	CallExpression
 	NewExpression
+	MemberExpression
 
 PostfixExpression:
 	LeftHandSideExpression <b>++</b>
